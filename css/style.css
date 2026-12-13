@@ -837,3 +837,18 @@ html, body {
 /* 入力欄の文字は16px以上にする。iPhoneのSafariは16px未満の欄を押すと画面を拡大し、
    戻すには指で縮める必要がある(2026-12-11。それまで年月日の選択欄などは15.2px) */
 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), select, textarea) { font-size: max(16px, 1rem); }
+
+/* スマホでの見直しの7・8(2026-12-12、output/site-review/2026-12-11.md) */
+/* 7 見出し・パンくず・関西の数え方のチェックを語の途中で折らない(「令／和」「数え／方」「解／説」)。
+   折れる所が無い長い語だけ、最後の手段で任意の位置で折る */
+.crumb, .art-title, .card--article h2, .card--article h3 { word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
+/* 関西の数え方は、文節(auto-phrase)だと「(関西の一部の｜数え方)」で折れるので、括弧の前でだけ折る */
+#field-kansai label { word-break: keep-all; overflow-wrap: anywhere; }
+/* 8 パンくずのリンクを押しやすく(高さ18px→約30px) */
+.crumb a { display: inline-block; padding: 6px 0; }
+
+/* 10 スマホでは「日程を出す」が最初の画面の下(上から873px)にあり、押す所が見えなかった。
+   入力欄を見ている間は画面の下に留め、ボタン本来の位置までスクロールしたらそこに収まる(2026-12-12) */
+@media (max-width: 600px) {
+  #form button[type="submit"] { position: sticky; bottom: 12px; z-index: 2; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+}

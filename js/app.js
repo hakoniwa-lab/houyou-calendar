@@ -14,7 +14,6 @@
  *   heishu      同じ年に年忌が重なるとき、併修(まとめて営む)の説明を添える
  *   root        houyou-calendar 直下へのパス(記事リンク用。pet/ なら "../")
  *   word        「次の◯◯」の呼び方
- *   bonOffer    初盆欄の広告 HTML(null なら既定のお供え花)
  *   afterRender 描画のあとに呼ぶ (s, v, today) => void
  *   extraEvents カレンダー登録(.ics)に足す予定 (s, today) => [{ key, name, start, end, alarm, alarmText?, desc }]
  */
@@ -28,7 +27,6 @@ const PAGE = Object.assign({
   root: "",
   word: "法要",
   minYear: 1926,
-  bonOffer: null,
   afterRender: null,
   extraEvents: null,
 }, window.HOUYOU_PAGE || {});
@@ -53,10 +51,6 @@ const actionStatus = $("action-status");
 let current = null;   // いま表示している { v, s }
 let people = [];      // 登録した方 [{ id, y, m, d, style, kansai, bon, name }]
 let activeId = null;  // フォームと結果に出している方。null なら新しく追加するところ
-
-/* 初盆欄の広告(A8.net ベルビーフルール、お供え花の一覧ページへの商品リンク)。初盆が済んだら出さない */
-const BON_OFFER = `<p class="bon-offer">初盆にお供えの花を贈るなら<br>
-  <a class="result-card__link result-card__link--offer" href="https://px.a8.net/svt/ejp?a8mat=4BCFNH+BK69W2+3SJA+TR8TE&amp;a8ejpredirect=https%3A%2F%2Fbv-flower.com%2FSHOP%2F140938%2Flist.html" target="_blank" rel="nofollow sponsored noopener">お供え用のプリザーブドフラワー(ベルビーフルール)<span class="badge badge--pr">PR</span></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BCFNH+BK69W2+3SJA+TR8TE" alt=""></p>`;
 
 /* A8.net 墓石ナビ(石材店の一括見積もり、提携済み)。人の版だけ・一周忌がまだ先のときに出す */
 const GRAVE_LINK = `<a class="result-card__link result-card__link--offer" href="https://px.a8.net/svt/ejp?a8mat=4BCFNH+BPJ6C2+46CI+BX3J6" target="_blank" rel="nofollow sponsored noopener">全国の優良石材店から一括見積りが無料で出来る【墓石ナビ】<span class="badge badge--pr">PR</span></a><img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BCFNH+BPJ6C2+46CI+BX3J6" alt="">`;
@@ -333,8 +327,7 @@ function renderBon(s, today) {
     <p class="bon-main"><strong>${hb.year}年</strong> ${fmtShort(hb.start)}〜${fmtShort(hb.end)}
       ${done ? '<span class="badge badge--done">済</span>' : ""}</p>
     ${texts.map((t) => `<p class="bon-text">${esc(t)}</p>`).join("")}
-    <p class="bon-text"><a href="${PAGE.root}guide/hatsubon-itsu/">初盆の年の決め方と、境目になる命日の一覧 →</a></p>
-    ${done ? "" : (PAGE.bonOffer ?? BON_OFFER)}`;
+    <p class="bon-text"><a href="${PAGE.root}guide/hatsubon-itsu/">初盆の年の決め方と、境目になる命日の一覧 →</a></p>`;
 }
 
 /*

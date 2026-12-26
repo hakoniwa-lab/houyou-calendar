@@ -22,7 +22,7 @@
 |---|---|
 | `js/houyou.js` | 計算の本体。法要の定義、日程表、初盆、早見表、表のHTML |
 | `js/app.js` | 画面。登録した方の保存(localStorage `houyou-calendar:people`、10人まで)と切り替え、これからの法要(全員分)、.ics 書き出し、共有。`window.HOUYOU_PAGE` で設定を上書きできる(ペット版が使う) |
-| `pet/index.html` `js/pet.js` | ペットの法要カレンダー。app.js をそのまま使い、pet.js が設定・月命日・お彼岸・お供え花の欄を足す。保存キーは `houyou-calendar:pet:people`(人の入力とは別) |
+| `pet/index.html` `js/pet.js` | ペットの法要カレンダー。app.js をそのまま使い、pet.js が設定・月命日・お彼岸の欄を足す。保存キーは `houyou-calendar:pet:people`(人の入力とは別) |
 | `js/hayami.js` | 早見表ページの「ほかの年を調べる」と「亡くなった年から調べる」(逆引き。表は houyou.js の nenkiByDeathYearHtml) |
 | `js/astro.js` `js/koyomi.js` `js/holiday.js` | **birthday-fortune からの複製(21a6b6f)**。六曜・旧暦・祝日。直すときは向こうと両方直す |
 | `scripts/build.js` | 静的な表を書き出す(index.html の旧盆の表、hayami/index.html) |
@@ -56,7 +56,7 @@ node scripts/build.js 2027  # 年が変わったら流し直す(引数の年と�
 - きっかけ: 日経クロストレンドの見出し「ペットと『悔いなく別れたい』に応えるサービス続々 葬送費用も上昇」。非YMYLで、この計算部品がそのまま使える
 - 数え方は人の仏式と同じ(霊園の法要計算も同じ)。節目の顔ぶれだけ `PET_CHUIN` `PET_HYAKKANICHI` `PET_NENKI`(一周忌〜十七回忌。十三回忌あたりで区切ることが多いとされる)。三月越しは出さない
 - ペット版だけの欄: 1年目の月命日(`monthlyMemorials`、ない日は月末、12か月目は一周忌と重なるので11回)、次のお彼岸(`upcomingHigan`、霊園の合同供養祭が多い時期)。月命日は .ics にも入る(当日9時に通知)が、家族に送る文面には入れない
-- 広告: 提携済みのベルビーフルールの商品リンクで、行き先をペット向けお供え花一覧(`bv-flower.com/SHOP/140938/153938/list.html`)にしている。a8mat は人の版と同じ
+- 広告(お供え花): **2026-12-26 にベルビーフルールを人の版・ペット版・記事3本・早見表から全部外した**(店のサイトが開かないため。広告主からの連絡は無し)。広告がゼロになった hatsubon-itsu・higan-hayami・kyubon-okinawa は冒頭の pr-note とフッターの注記も外したので、広告を戻すときは一緒に戻す。外す前は、提携済みのベルビーフルールの商品リンクで、行き先をペット向けお供え花一覧(`bv-flower.com/SHOP/140938/153938/list.html`)にしている。a8mat は人の版と同じ
 
 ## 検証したこと
 

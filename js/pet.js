@@ -1,17 +1,8 @@
 /*
- * ペットの法要カレンダー(pet/)の設定と、ペット版だけにある欄(月命日・お彼岸・お供えの花)。
+ * ペットの法要カレンダー(pet/)の設定と、ペット版だけにある欄(月命日・お彼岸)。
  * 画面の本体は app.js をそのまま使う。app.js より前に読み込むこと。
  * 計算は houyou.js(buildSchedule の style "pet"、monthlyMemorials、upcomingHigan)。
  */
-
-/* A8.net ベルビーフルール(提携済み)の商品リンク。行き先はペット向けお供え花の一覧 */
-const PET_FLOWER_URL = "https://px.a8.net/svt/ejp?a8mat=4BCFNH+BK69W2+3SJA+TR8TE&amp;a8ejpredirect=https%3A%2F%2Fbv-flower.com%2FSHOP%2F140938%2F153938%2Flist.html";
-const PET_FLOWER_PIXEL = `<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BCFNH+BK69W2+3SJA+TR8TE" alt="">`;
-
-function petFlowerLink(lead) {
-  return `<p class="bon-offer">${lead}<br>
-  <a class="result-card__link result-card__link--offer" href="${PET_FLOWER_URL}" target="_blank" rel="nofollow sponsored noopener">ペット向けのお供え花(ベルビーフルール)<span class="badge badge--pr">PR</span></a>${PET_FLOWER_PIXEL}</p>`;
-}
 
 const PET_MONTHS = 11;   // 1年目の月命日。12か月目は一周忌と同じ日なので出さない
 
@@ -45,8 +36,7 @@ function renderMonthly(s, today) {
   const list = `<ul class="mm-list">${rows}</ul>`;
   card.innerHTML = `<h2 class="card__title card__title--list">月命日(1年目)</h2>
     <p class="card__lead">毎月の、命日と同じ日付です。${d >= 29 ? `${d}日がない月は月末にしています。` : ""}12か月目は一周忌と重なります。</p>
-    ${allPast ? `<details class="hy-fold"><summary>1年目の月命日(すべて済んでいます)</summary>${list}</details>` : list}
-    ${petFlowerLink("月命日に飾るお花を探すなら")}`;
+    ${allPast ? `<details class="hy-fold"><summary>1年目の月命日(すべて済んでいます)</summary>${list}</details>` : list}`;
 }
 
 function renderHigan(today) {
@@ -69,7 +59,6 @@ window.HOUYOU_PAGE = {
   root: "../",
   word: "節目",
   minYear: 1990,
-  bonOffer: petFlowerLink("初盆にお供えの花を用意するなら"),
   afterRender(s, v, today) {
     // 1年目は、次の節目のカードに次の月命日も添える
     const mm = monthlyMemorials(s.death.idx, PET_MONTHS).find((x) => x.idx >= today);
